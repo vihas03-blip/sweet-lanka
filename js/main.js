@@ -11,7 +11,9 @@ const P=[
 {n:'Aluwa',p:70,s:'Rice flour and cashew fudge cut into diamonds, sweet and sticky.'},
 {n:'Weli Thalapa',p:90,s:'Rice flour, coconut milk and jaggery, steamed and sliced.'},
 {n:'Pani Walalu',p:70,s:'Fried urad dough rings soaked in kithul treacle.'},
-{n:'Asmi',p:130,s:'A delicate Sri Lankan sweet made from rice flour and coconut milk, lightly fried to a crisp golden finish.'}];
+{n:'Asmi',p:130,s:'A delicate Sri Lankan sweet made from rice flour and coconut milk, lightly fried to a crisp golden finish.'},
+{n:'Aggala',p:50,s:'Roasted rice flour and treacle rolled into soft round balls, a traditional Avurudu sweet.'},
+{n:'Kiri bath',p:70,s:'Creamy coconut milk rice cut into diamonds, the first dish of the Avurudu morning.'}];
 P.forEach(x=>x.i='images/'+x.n+'.jpg');
 const img=(x,alt)=>`<div class="ph"><img src="${x.i}" alt="${esc(alt||x.n)}" onerror="this.remove()"></div>`;
 
@@ -40,7 +42,13 @@ const ST=[
  ta:["பணி வளலு","உளுத்தம் மாவும் கித்துள் பாகும் சேர்த்து செய்த மொறுமொறுப்பான வளையங்கள், இனிய பாகில் ஊறியவை. ‘பணி’ என்றால் பாகு, ‘வளலு’ என்றால் வளையங்கள்; அதனால் ‘தேன் வளையங்கள்’ என்றும் அழைப்பர்."]},
 {en:"Batter is poured through a coconut shell with tiny holes to make a lacy web pattern. It is left for a day or two, fried again and finished with thick sugar syrup in bright colours.",
  si:["ආස්මි","පිටි මිශ්‍රණය කුඩා සිදුරු තැබූ පොල් කටුවක් හරහා වත් කර දැලක් වැනි රටාවක් සාදයි. දින එකක් දෙකක් තබා නැවත බැද, ඝන සීනි පාවෙලින් අලංකාර කරයි; සීනි පාවෙල ආහාර වර්ණකවලින් පාට කරයි."],
- ta:["ஆஸ்மி","மாவுக் கலவையை சிறு துளைகள் இட்ட தேங்காய்ச் சிரட்டை வழியே ஊற்றி வலை போன்ற வடிவம் உருவாக்குவர். ஒரு நாள் இரண்டு நாள் வைத்து மீண்டும் பொரித்து, அடர்த்தியான சர்க்கரைப் பாகால் அலங்கரிக்கப்படும்; பாகில் உணவு நிறமிகள் சேர்ப்பார்கள்."]}
+ ta:["ஆஸ்மி","மாவுக் கலவையை சிறு துளைகள் இட்ட தேங்காய்ச் சிரட்டை வழியே ஊற்றி வலை போன்ற வடிவம் உருவாக்குவர். ஒரு நாள் இரண்டு நாள் வைத்து மீண்டும் பொரித்து, அடர்த்தியான சர்க்கரைப் பாகால் அலங்கரிக்கப்படும்; பாகில் உணவு நிறமிகள் சேர்ப்பார்கள்."]},
+{en:"Roasted rice flour and kithul treacle, often with a little grated coconut, mixed and rolled into small round balls. Nothing is fried, so the flavour is mild and toasty. A favourite on the Avurudu table that keeps well for days.",
+ si:["අග්ගලා","බැදගත් සහල් පිටි සහ කිතුල් පැණි, බොහෝවිට ටිකක් පොල් සමඟ මිශ්ර කර කුඩා රවුම් ගුලි සාදයි. තෙලේ බදින්නේ නැති නිසා රසය මෘදුයි, බැදපු සුවඳක් තිබේ. අවුරුදු මේසයේ ප්රිය කරන රසකැවිල්ලක්, දින කිහිපයක් තබා ගත හැක."],
+ ta:["அக்கலா","வறுத்த அரிசி மாவும் கித்துள் பாகும், பெரும்பாலும் சிறிது துருவிய தேங்காயுடன் சேர்த்து சிறு உருண்டைகளாகப் பிடிக்கப்படும். எண்ணெயில் பொரிக்காததால் சுவை மென்மையாகவும் வறுத்த மணத்துடனும் இருக்கும். புத்தாண்டு மேசையில் பிடித்தமான இனிப்பு; பல நாட்கள் வைத்திருக்கலாம்."]},
+{en:"Rice cooked slowly in thick coconut milk until creamy, then pressed flat and cut into diamonds. Kiri means milk and bath means rice. It is the first dish of the Avurudu morning and is also served at birthdays and new beginnings, often with lunu miris or sweet treacle.",
+ si:["කිරිබත්","ඝන පොල්කිරියෙන් ක්රමයෙන් පිසූ බත්, පැතලි කර දියමන්ති හැඩයට කපයි. ‘කිරි’ යනු කිරි, ‘බත්’ යනු බත්. අවුරුදු උදෑසනේ පළමු ආහාරය; උපන්දින සහ නව ආරම්භයන්හිදී ද පිළිගැන්වේ. බොහෝවිට ලුණු මිරිස් හෝ පැණි සමඟ කනු ලැබේ."],
+ ta:["கிரிபத்","அடர்த்தியான தேங்காய்ப் பாலில் மெதுவாக வேகவைத்த சோறு, தட்டையாக அழுத்தி வைர வடிவில் வெட்டப்படும். ‘கிரி’ என்றால் பால், ‘பத்’ என்றால் சோறு. புத்தாண்டுக் காலை முதல் உணவு; பிறந்தநாள் மற்றும் புதிய தொடக்கங்களிலும் பரிமாறப்படும். பெரும்பாலும் லுனு மிரிஸ் அல்லது இனிப்புப் பாகுடன் சாப்பிடுவர்."]}
 ];
 
 /* ===== TRANSLATIONS: every visible word on the site (English / Sinhala / Tamil) ===== */
@@ -48,7 +56,7 @@ const T={
 en:{stIntro:'Visit us at any of our stores. Tap "Get directions" to open the place in Google Maps.',getDir:'Get directions',mainStore:'Main Store',brand:'Dilena\nRasa Gamana',about:'About Us',contact:'Contact Us',stores:'Store Locations',search:'Search sweets…',n1:'Our Sweets',n3:'Gift Box',n4:'Reviews',order:'Order Online',
  h1:'The taste of tradition',shop:'Shop now',fresh:'Fresh daily',deliv:'Island-wide delivery',pay:'Safe payment',
  ribbon:'Avurudu · Weddings · Poya · Gifts',gift:'Build your gift box',total:'Total',boxFee:'(+ Rs 200 box)',add:'Add to cart',view:'Quick view',tapFill:'Tap sweets above to fill your box',giftName:'Gift box',
- stories:'Sweet stories',tap:'Tap to read the story',sintro:'Every April, Sri Lankan kitchens fill with the smell of coconut oil and kithul treacle. These eight sweets are the heart of the Avurudu table.',
+ stories:'Sweet stories',tap:'Tap to read the story',sintro:'Every April, Sri Lankan kitchens fill with the smell of coconut oil and kithul treacle. These ten treats are the heart of the Avurudu table.',
  rev:'Customer reviews',write:'Write a review',nameph:'Name',commentph:'Your comment',submitRev:'Submit review',revThanks:'Thank you! Your review has been saved.',revPending:'Thank you! Your review will appear once approved.',revErr:'Could not send your review. Please try again.',revLoadErr:'Reviews could not be loaded right now.',revNone:'No reviews yet. Be the first!',
  newsH:'Stay sweetly updated',emailph:'Email',sub:'Subscribe',thanks:'Thank you!',
  foot:'Traditional Sri Lankan sweets made fresh from family recipes and delivered to your door. Perfect for Avurudu, weddings, poya days and every celebration.',
@@ -71,7 +79,7 @@ en:{stIntro:'Visit us at any of our stores. Tap "Get directions" to open the pla
 si:{stIntro:'අපගේ ඕනෑම අලෙවිසැලකට පැමිණෙන්න. ස්ථානය Google Maps හි විවෘත කිරීමට "මාර්ගය බලන්න" ඔබන්න.',getDir:'මාර්ගය බලන්න',mainStore:'ප්‍රධාන අලෙවිසැල',brand:'දිලෙන\nරස ගමන',about:'අපි ගැන',contact:'අප අමතන්න',stores:'අලෙවිසැල් ස්ථාන',search:'රසකැවිලි සොයන්න…',n1:'අපේ රසකැවිලි',n3:'තෑගි පෙට්ටිය',n4:'සමාලෝචන',order:'මාර්ගගතව ඇණවුම් කරන්න',
  h1:'සම්ප්‍රදායේ රසය',shop:'දැන් මිලදී ගන්න',fresh:'දිනපතා නැවුම්',deliv:'දිවයින පුරා බෙදාහැරීම',pay:'ආරක්ෂිත ගෙවීම්',
  ribbon:'අවුරුදු · මංගල · පෝය · තෑගි',gift:'ඔබේම තෑගි පෙට්ටිය සාදන්න',total:'මුළු මුදල',boxFee:'(+ පෙට්ටිය රු. 200)',add:'කරත්තයට එක් කරන්න',view:'ඉක්මන් බැලීම',tapFill:'ඔබේ පෙට්ටිය පිරවීමට ඉහත රසකැවිලි ඔබන්න',giftName:'තෑගි පෙට්ටිය',
- stories:'රසකැවිලි කතා',tap:'කතාව කියවන්න ඔබන්න',sintro:'සෑම අප්‍රේල් මාසයකම ශ්‍රී ලංකාවේ මුළුතැන්ගෙවල් පොල්තෙල් සහ කිතුල් පැණි සුවඳින් පිරී යයි. මෙම රසකැවිලි අට අවුරුදු මේසයේ හදවතයි.',
+ stories:'රසකැවිලි කතා',tap:'කතාව කියවන්න ඔබන්න',sintro:'සෑම අප්‍රේල් මාසයකම ශ්‍රී ලංකාවේ මුළුතැන්ගෙවල් පොල්තෙල් සහ කිතුල් පැණි සුවඳින් පිරී යයි. මෙම රසකැවිලි දහය අවුරුදු මේසයේ හදවතයි.',
  rev:'පාරිභෝගික අදහස්',write:'සමාලෝචනයක් ලියන්න',nameph:'නම',commentph:'ඔබේ අදහස',submitRev:'සමාලෝචනය යවන්න',revThanks:'ස්තූතියි! ඔබේ සමාලෝචනය සුරැකිණි.',revPending:'ස්තූතියි! අනුමත වූ පසු ඔබේ සමාලෝචනය පෙන්වනු ඇත.',revErr:'ඔබේ සමාලෝචනය යැවීමට නොහැකි විය. නැවත උත්සාහ කරන්න.',revLoadErr:'සමාලෝචන දැන් පූරණය කළ නොහැක.',revNone:'තවම සමාලෝචන නැත. පළමුවැන්නා වන්න!',
  newsH:'රසවත් යාවත්කාලීන තොරතුරු ලබාගන්න',emailph:'විද්‍යුත් තැපෑල',sub:'දායක වන්න',thanks:'ස්තූතියි!',
  foot:'පවුල් වට්ටෝරු අනුව නැවුම්ව සාදා ඔබේ දොරකඩටම ගෙන එන සාම්ප්‍රදායික ශ්‍රී ලාංකික රසකැවිලි. අවුරුද්ද, මංගල උත්සව, පෝය දින සහ සෑම සැමරුමකටම ගැලපේ.',
@@ -94,7 +102,7 @@ si:{stIntro:'අපගේ ඕනෑම අලෙවිසැලකට පැම�
 ta:{stIntro:'எங்கள் எந்தக் கடைக்கும் வாருங்கள். இடத்தை Google Maps-இல் திறக்க "வழிகாட்டுதல் பெறுக" என்பதைத் தொடவும்.',getDir:'வழிகாட்டுதல் பெறுக',mainStore:'முதன்மைக் கடை',brand:'திலேன\nரச கமன',about:'எங்களைப் பற்றி',contact:'தொடர்புகொள்ள',stores:'கடை இருப்பிடங்கள்',search:'இனிப்புகளைத் தேடுங்கள்…',n1:'எங்கள் இனிப்புகள்',n3:'பரிசுப் பெட்டி',n4:'மதிப்புரைகள்',order:'ஆன்லைனில் ஆர்டர் செய்யுங்கள்',
  h1:'பாரம்பரியத்தின் சுவை',shop:'இப்போது வாங்குங்கள்',fresh:'தினமும் புதியது',deliv:'நாடு முழுவதும் விநியோகம்',pay:'பாதுகாப்பான கட்டணம்',
  ribbon:'புத்தாண்டு · திருமணம் · பூரணை · பரிசுகள்',gift:'உங்கள் பரிசுப் பெட்டியை உருவாக்குங்கள்',total:'மொத்தம்',boxFee:'(+ பெட்டி ரூ. 200)',add:'கூடையில் சேர்',view:'விரைவுப் பார்வை',tapFill:'உங்கள் பெட்டியை நிரப்ப மேலே உள்ள இனிப்புகளைத் தொடவும்',giftName:'பரிசுப் பெட்டி',
- stories:'இனிப்புக் கதைகள்',tap:'கதையைப் படிக்கத் தொடவும்',sintro:'ஒவ்வோர் ஏப்ரல் மாதமும் இலங்கையின் சமையலறைகள் தேங்காய் எண்ணெய் மற்றும் கித்துள் பாகின் மணத்தால் நிறைகின்றன. இந்த எட்டு இனிப்புகளே புத்தாண்டு மேசையின் இதயம்.',
+ stories:'இனிப்புக் கதைகள்',tap:'கதையைப் படிக்கத் தொடவும்',sintro:'ஒவ்வோர் ஏப்ரல் மாதமும் இலங்கையின் சமையலறைகள் தேங்காய் எண்ணெய் மற்றும் கித்துள் பாகின் மணத்தால் நிறைகின்றன. இந்த பத்து இனிப்புகளே புத்தாண்டு மேசையின் இதயம்.',
  rev:'வாடிக்கையாளர் மதிப்புரைகள்',write:'மதிப்புரை எழுதுங்கள்',nameph:'பெயர்',commentph:'உங்கள் கருத்து',submitRev:'மதிப்புரையை அனுப்பு',revThanks:'நன்றி! உங்கள் மதிப்புரை சேமிக்கப்பட்டது.',revPending:'நன்றி! அனுமதிக்கப்பட்ட பிறகு உங்கள் மதிப்புரை தோன்றும்.',revErr:'உங்கள் மதிப்புரையை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',revLoadErr:'மதிப்புரைகளை இப்போது ஏற்ற முடியவில்லை.',revNone:'இன்னும் மதிப்புரைகள் இல்லை. முதலில் எழுதுங்கள்!',
  newsH:'இனிய செய்திகளைப் பெறுங்கள்',emailph:'மின்னஞ்சல்',sub:'சந்தா செய்',thanks:'நன்றி!',
  foot:'குடும்பச் செய்முறைகளின்படி புதிதாகச் செய்து உங்கள் வீட்டுக்கே கொண்டுவரும் பாரம்பரிய இலங்கை இனிப்புகள். புத்தாண்டு, திருமணம், பூரணை நாட்கள் மற்றும் எல்லா கொண்டாட்டங்களுக்கும் ஏற்றது.',
