@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us | Dilena Rasa Gamana</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Nunito+Sans:wght@400;600&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Styles used only on the About page */
+  .nv { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-left: auto; }
+  .nv a { color: var(--br); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+  .nv a:hover, .nv a.on { color: var(--hn); }
+
+  .wrap { max-width: 1100px; margin: auto; }
+  .lead { max-width: 680px; margin: 0 auto; font-size: 1.1rem; }
+
+  /* ---------- 1. HERO ---------- */
+  .ab-hero {
+    padding: 70px 5vw 60px;
+    background: radial-gradient(circle at 80% 20%, #FFF6E5 0%, var(--cr) 55%, #EAD6BE 100%);
+  }
+  .ab-hero .kicker { display: inline-block; padding: 4px 14px; border-radius: 20px; background: rgba(217,164,65,.18); border: 1px solid rgba(217,164,65,.45); color: #9C6313; font-size: .8rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .ab-hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); margin: 14px auto 16px; max-width: 14em; }
+  .ab-hero .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+  .btn.ghost { background: none; color: var(--br); border: 2px solid var(--hn); }
+  .btn.ghost:hover:not(:disabled) { background: var(--hn); color: #fff; }
+
+  /* ---------- 2. COUNTERS ---------- */
+  .stats { background: var(--br); color: var(--ly); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 26px; }
+  .stat b { display: block; font: 700 clamp(2.2rem, 6vw, 3.4rem) Fraunces, serif; color: var(--hn); line-height: 1.1; }
+  .stat span { display: block; margin-top: 6px; color: var(--ly); }
+
+  /* ---------- 3. OUR STORY ---------- */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; text-align: left; }
+  .story h2 { margin-bottom: 6px; }
+  .story p { margin: 12px 0; }
+  .ab-img { aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, var(--ly), var(--lb)); box-shadow: 0 12px 30px rgba(90,58,34,.18); border: 3px double var(--lb); }
+  .ab-img img, .ab-img video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- 4. SEASONS ---------- */
+  .seasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .sea { padding: 26px 22px; border-radius: 18px; background: var(--w); border: 1px solid var(--lb); text-align: left; transition: .25s; }
+  .sea:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(90,58,34,.15); }
+  .sea .em2 { font-size: 2.2rem; }
+  .sea h3 { margin: 8px 0 6px; }
+  .sea .big { display: block; margin-top: 10px; font: 700 1.5rem Fraunces, serif; color: var(--hn); }
+
+  /* ---------- 5. KITCHEN PHOTOS + VIDEO ---------- */
+  .kgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .kgrid figure { margin: 0; position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, var(--ly), var(--lb)); }
+  .kgrid figure.tall { grid-row: span 2; aspect-ratio: auto; }
+  .kgrid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: .4s; }
+  .kgrid figure:hover img { transform: scale(1.06); }
+  .kgrid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; color: #fff; font-weight: 600; text-align: left; background: linear-gradient(to top, rgba(40,22,10,.8), transparent); }
+  .vid { margin: 30px auto 0; max-width: 820px; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; background: #000; border: 3px double var(--lb); }
+  .vid video { width: 100%; height: 100%; display: block; }
+
+  /* ---------- 6. CUSTOMER GALLERY ---------- */
+  .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .filters button { padding: 7px 20px; border-radius: 20px; border: 1px solid var(--hn); background: none; font-weight: 600; }
+  .filters button.on { background: var(--hn); color: #fff; }
+
+  #cg { columns: 4 220px; column-gap: 14px; text-align: left; }
+  .gi { position: relative; break-inside: avoid; margin-bottom: 14px; border-radius: 14px; overflow: hidden; background: var(--cr); cursor: pointer; border: 1px solid var(--cr); transition: .25s; }
+  .gi:hover { box-shadow: 0 10px 24px rgba(90,58,34,.2); transform: translateY(-3px); }
+  .gi img, .gi video { width: 100%; display: block; background: var(--cr); }
+  .gi .play { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(40,22,10,.65); color: #fff; font-size: .8rem; }
+  .gi .cap2 { padding: 10px 12px; font-size: .9rem; }
+  .gi .cap2 b { display: block; }
+  .gi .cap2 span { color: #6A4830; }
+
+  #lbd { max-width: min(900px, 94vw); background: #000; color: #fff; padding: 0; }
+  #lbd .x { color: #fff; z-index: 2; font-size: 1.6rem; }
+  #lbc img, #lbc video { display: block; max-width: 100%; max-height: 78vh; margin: auto; }
+  #lbc .lbt { padding: 14px 18px; background: var(--w); color: var(--br); text-align: left; }
+
+  /* Upload form */
+  .up { max-width: 520px; margin: 40px auto 0; padding: 24px; border: 3px double var(--lb); border-radius: 18px; background: var(--w); display: grid; gap: 10px; text-align: left; }
+  .up h3 { text-align: center; }
+  .up .sub2 { text-align: center; font-size: .9rem; color: #6A4830; }
+  .up input[type=text], .up textarea { padding: 10px 14px; border: 1px solid var(--lb); border-radius: 12px; background: var(--w); }
+  .drop { display: grid; place-items: center; gap: 4px; min-height: 120px; padding: 14px; border: 2px dashed var(--lb); border-radius: 14px; background: var(--cr); text-align: center; cursor: pointer; transition: .2s; }
+  .drop:hover, .drop.over { border-color: var(--hn); background: var(--ly); }
+  .drop input { display: none; }
+  .drop .pv { max-width: 100%; max-height: 180px; border-radius: 10px; }
+  .drop small { color: #6A4830; }
+
+  /* ---------- 7. CTA ---------- */
+  .cta h2 { margin-bottom: 8px; }
+
+  @media (max-width: 800px) {
+    .story { grid-template-columns: 1fr; text-align: center; }
+    .kgrid { grid-template-columns: 1fr 1fr; }
+    .kgrid figure.tall { grid-row: auto; aspect-ratio: 1; }
+  }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-fb" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</defs></svg>
+
+<header id="hdr">
+ <div class="top">
+  <nav class="tl"><a href="about.html" data-i18n="about">About Us</a><a href="order.html#contact" data-i18n="contact">Contact Us</a></nav>
+  <div class="tr"><a href="tel:+94773636717">📞 +94 77 3636 717</a><a href="stores.html">📍 <span data-i18n="stores">Store Locations</span></a></div>
+ </div>
+ <div class="main">
+  <a class="logo" href="index.html"><img src="images/logo.png" alt="Logo"><span data-i18n="brand">Dilena Rasa Gamana</span></a>
+  <nav class="nv"><a href="index.html#sweets" data-i18n="n1">Our Sweets</a><a href="index.html#gift" data-i18n="n3">Gift Box</a><a class="on" href="about.html" data-i18n="about">About Us</a><a href="order.html" data-i18n="order">Order Online</a></nav>
+  <div class="tools">
+   <label class="lg">🌐 <select id="lang" aria-label="Language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
+  </div>
+ </div>
+</header>
+
+<main>
+ <!-- ============ 1. HERO ============ -->
+ <section class="ab-hero">
+  <span class="kicker">Since the first batch of kavum</span>
+  <h1>Made by hand, shared by thousands</h1>
+  <p class="lead">Dilena Rasa Gamana began in a family kitchen in Ja-Ela, with grandmother's recipes and a pot of hot coconut oil. Today we send traditional Sri Lankan sweets to homes across the island, every Avurudu, every Christmas, every celebration.</p>
+  <div class="btns">
+   <a class="btn" href="#community">See our customers' photos</a>
+   <a class="btn ghost" href="#share">Share your order</a>
+  </div>
+ </section>
+
+ <!-- ============ 2. COUNTERS (edit the numbers in data-count) ============ -->
+ <section class="stats">
+  <div class="wrap">
+   <div class="stat"><b data-count="550">0</b><span>orders every December</span></div>
+   <div class="stat"><b data-count="1000">0</b><span>customers every Avurudu season</span></div>
+   <div class="stat"><b data-count="1000">0</b><span>orders in every festive season</span></div>
+   <div class="stat"><b data-count="8" data-plus="0">0</b><span>traditional sweets, made fresh daily</span></div>
+  </div>
+ </section>
+
+ <!-- ============ 3. OUR STORY ============ -->
+ <section class="cr">
+  <div class="wrap story">
+   <div>
+    <h2>Our story</h2>
+    <div class="pat" style="margin-left:0"></div>
+    <p>Every sweet we sell comes from a family recipe: rice flour, kithul treacle, coconut milk and patience. Nothing is made in advance. We fry, steam and shape each batch the same morning it leaves our kitchen.</p>
+    <p>What started as a few boxes for neighbours at Avurudu grew because people kept coming back, and brought their families. We still make every order as if it were going to our own table.</p>
+    <p><b>Write your own story here:</b> replace these paragraphs with how your family started, who makes the sweets, and what Dilena Rasa Gamana means to you.</p>
+   </div>
+   <!-- Put your photo at images/about-story.jpg -->
+   <div class="ab-img"><img src="images/about-story.jpg" alt="Our family kitchen" onerror="this.remove()"></div>
+  </div>
+ </section>
+
+ <!-- ============ 4. SEASONS ============ -->
+ <section>
+  <h2>A kitchen that never stops in festive season</h2><div class="pat"></div>
+  <div class="wrap seasons">
+   <div class="sea"><div class="em2">🌸</div><h3>Avurudu</h3><p>Sinhala and Tamil New Year is our biggest celebration. Kavum, kokis and athirasa fill the table, and families order weeks ahead.</p><span class="big">1,000+ customers</span></div>
+   <div class="sea"><div class="em2">🎄</div><h3>Christmas</h3><p>Gift boxes for friends, family and offices. Our Christmas boxes are packed by hand and ready for gifting.</p></div>
+   <div class="sea"><div class="em2">❄️</div><h3>December</h3><p>From the first week of the month to New Year's Eve, our ovens and fryers run from early morning.</p><span class="big">550+ orders</span></div>
+   <div class="sea"><div class="em2">🪔</div><h3>Poya &amp; weddings</h3><p>Alms-giving, poruwa ceremonies and family functions. Tell us the date and quantity and we will plan around it.</p><span class="big">Orders any day</span></div>
+  </div>
+ </section>
+
+ <!-- ============ 5. KITCHEN PHOTOS + VIDEO ============ -->
+ <section class="cr">
+  <h2>Inside our kitchen</h2><div class="pat"></div>
+  <!-- Add your photos as images/about-1.jpg ... about-6.jpg (change the captions) -->
+  <div class="wrap kgrid">
+   <figure class="tall"><img src="images/about-1.jpg" alt="" onerror="this.remove()"><figcaption>Frying the first batch</figcaption></figure>
+   <figure><img src="images/about-2.jpg" alt="" onerror="this.remove()"><figcaption>Shaping kavum</figcaption></figure>
+   <figure><img src="images/about-3.jpg" alt="" onerror="this.remove()"><figcaption>Kithul treacle</figcaption></figure>
+   <figure><img src="images/about-4.jpg" alt="" onerror="this.remove()"><figcaption>Packing gift boxes</figcaption></figure>
+   <figure><img src="images/about-5.jpg" alt="" onerror="this.remove()"><figcaption>Our team</figcaption></figure>
+   <figure><img src="images/about-6.jpg" alt="" onerror="this.remove()"><figcaption>Ready for delivery</figcaption></figure>
+  </div>
+  <!-- Put your video at videos/about.mp4 (and an optional poster image at images/about-poster.jpg) -->
+  <div class="vid"><video controls preload="metadata" playsinline poster="images/about-poster.jpg"><source src="videos/about.mp4" type="video/mp4"></video></div>
+ </section>
+
+ <!-- ============ 6. CUSTOMER GALLERY + UPLOAD ============ -->
+ <section id="community">
+  <h2>Our customers' tables</h2><div class="pat"></div>
+  <p class="lead" style="margin-bottom:24px">Real photos and videos from people who ordered from us. Thank you for sharing your celebrations with us.</p>
+  <div class="filters" id="gf">
+   <button class="on" data-f="all">All</button><button data-f="image">📷 Photos</button><button data-f="video">🎬 Videos</button>
+  </div>
+  <div class="wrap"><div id="cg"></div></div>
+
+  <form class="up" id="share" autocomplete="off">
+   <h3>Share your order</h3>
+   <p class="sub2">Upload a photo or short video of your sweets. We check every upload before it appears here.</p>
+   <label class="drop" id="drop">
+    <span id="dropTxt">📸 Tap to choose a photo or video<br><small>JPG, PNG, WEBP, MP4, WEBM or MOV · max 25 MB</small></span>
+    <input type="file" id="uf" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime">
+   </label>
+   <input type="text" id="un" placeholder="Your name" required maxlength="40">
+   <textarea id="uc" rows="2" placeholder="Tell us about your order (optional)" maxlength="200"></textarea>
+   <input id="uh" class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn" id="ub" disabled>Upload</button>
+   <p class="rmsg" id="umsg" role="status" style="text-align:center"></p>
+  </form>
+ </section>
+
+ <!-- ============ 7. CTA ============ -->
+ <section class="cr cta">
+  <h2>Ready to taste the tradition?</h2><div class="pat"></div>
+  <div class="ab-hero" style="padding:0;background:none"><div class="btns">
+   <a class="btn" href="index.html#sweets">Shop our sweets</a>
+   <a class="btn ghost" href="index.html#reviews">Read customer reviews</a>
+  </div></div>
+ </section>
+</main>
+
+<dialog id="lbd"><form method="dialog"><button class="x" aria-label="Close">✕</button></form><div id="lbc"></div></dialog>
+
+<footer>
+ <div class="pat"></div>
+ <div class="fgrid">
+  <div class="fb"><a class="logo" href="index.html"><img src="images/logo.png" alt="Logo"><span data-i18n="brand">Dilena Rasa Gamana</span></a>
+   <p data-i18n="foot">Traditional Sri Lankan sweets made fresh from family recipes and delivered to your door. Perfect for Avurudu, weddings, poya days and every celebration.</p>
+   <div class="soc"><a href="https://web.facebook.com/dilenakawum" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a><a href="https://wa.me/94773636717" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a></div></div>
+  <div><h4 data-i18n="shopH">Shop</h4><a href="order.html" data-i18n="order">Order Online</a><a href="index.html#sweets" data-i18n="n1">Our Sweets</a><a href="index.html#gift" data-i18n="boxes">Gift Boxes</a></div>
+  <div><h4 data-i18n="companyH">Company</h4><a href="about.html" data-i18n="about">About Us</a><a href="order.html#contact" data-i18n="contact">Contact Us</a><a href="stores.html" data-i18n="stores">Store Locations</a></div>
+  <div><h4 data-i18n="visit">Visit &amp; Call Us</h4>
+   <address>
+    <span>📍 <span>859/B/1, Thumpaliya,waligampitiya, <br>Ja-Ela, Sri Lanka</span></span>
+    <span>📞 <span>+94 78 5237 317 <br>+94 77 3636 717</span></span>
+    <span>✉️ <span>dilenamalip@gmail.com</span></span>
+    <span><svg class="ic" style="width:20px;height:20px;color:#1877F2"><use href="#i-fb"/></svg> <a href="https://web.facebook.com/dilenakawum" target="_blank" rel="noopener">@dilenarasagamana</a></span>
+    <span>🕒 <span data-i18n="hours">Daily 8.00 am – 8.00 pm</span></span>
+   </address></div>
+ </div>
+ <div class="fbar"><span data-i18n="copyr">© 2026 Dilena Rasa Gamana. All rights reserved.</span>
+  <nav><a href="#" data-i18n="privacy">Privacy Policy</a><a href="#" data-i18n="terms">Terms &amp; Conditions</a><a href="#" data-i18n="refund">Refund Policy</a><a href="#hdr" data-i18n="top">Back to top ↑</a></nav></div>
+</footer>
+<a class="wa" href="https://wa.me/94773636717" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+
+<script src="js/main.js"></script>
+</body></html>

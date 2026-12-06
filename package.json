@@ -1,7 +1,7 @@
 {
   "name": "dilena-rasa-gamana",
   "version": "1.0.0",
-  "description": "Dilena Rasa Gamana website with MongoDB-backed reviews",
+  "description": "Dilena Rasa Gamana website with MongoDB-backed reviews and customer photo/video gallery",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -10,6 +10,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
-    "mongoose": "^8.5.0"
+    "mongoose": "^8.5.0",
+    "multer": "^2.0.2"
   }
 }

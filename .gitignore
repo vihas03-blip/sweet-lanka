@@ -15,3 +15,6 @@ npm-debug.log*
 *.bak
 .DS_Store
 Thumbs.db
+
+uploads/
+*.bak

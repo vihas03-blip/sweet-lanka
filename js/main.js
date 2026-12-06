@@ -419,3 +419,109 @@ setH();addEventListener('resize',setH);addEventListener('load',setH);
   else if(y>last+6)h.classList.add('hide');
   else if(y<last-6)h.classList.remove('hide');
   last=y},{passive:true})})();
+
+  /* ==========================================================================
+   ABOUT PAGE SCRIPT (loads after main.js)
+   1. Animated counters   2. Customer gallery + filters + lightbox   3. Upload form
+   Uses $, $$ and esc from main.js
+   ========================================================================== */
+if ($('#cg')) (function () {   // runs only on about.html
+  // Same rule as main.js: while testing with Live Server the API is on port 3000
+  const API = ((location.hostname === '127.0.0.1' || location.hostname === 'localhost') && location.port !== '3000') ? 'http://localhost:3000' : '';
+  const MAX_MB = 25;
+
+  /* ---------- 1. COUNTERS: count up when they scroll into view ---------- */
+  const fmt = n => n.toLocaleString('en-US');
+  function countUp(el) {
+    const end = +el.dataset.count, plus = el.dataset.plus === '0' ? '' : '+', t0 = performance.now(), dur = 1600;
+    (function step(now) {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(end * e)) + (p === 1 ? plus : '');
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const counters = $$('[data-count]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { countUp(x.target); io.unobserve(x.target); } }), { threshold: .4 });
+    counters.forEach(c => io.observe(c));
+  } else counters.forEach(c => c.textContent = fmt(+c.dataset.count) + (c.dataset.plus === '0' ? '' : '+'));
+
+  /* ---------- 2. GALLERY ---------- */
+  let G = [], filter = 'all', loadFailed = false;
+  const mediaUrl = u => API + u;
+
+  function drawGallery() {
+    const list = G.filter(x => filter === 'all' || x.type === filter);
+    $('#cg').innerHTML = list.length ? list.map(x => {
+      const media = x.type === 'video'
+        ? `<video src="${esc(mediaUrl(x.url))}#t=0.1" preload="metadata" muted playsinline></video><span class="play">▶</span>`
+        : `<img src="${esc(mediaUrl(x.url))}" alt="${esc(x.caption || 'Customer photo')}" loading="lazy">`;
+      return `<div class="gi" data-id="${esc(x._id)}" tabindex="0">${media}<div class="cap2"><b>${esc(x.name)}</b>${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</div></div>`;
+    }).join('') : `<p class="em" style="column-span:all;text-align:center">${loadFailed ? 'The gallery could not be loaded right now.' : 'No photos yet. Be the first to share your order!'}</p>`;
+  }
+  async function loadGallery() {
+    try { const r = await fetch(API + '/api/gallery'); if (!r.ok) throw 0; G = await r.json(); loadFailed = false; }
+    catch (e) { G = []; loadFailed = true; }
+    drawGallery();
+  }
+
+  $('#gf').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.f; $$('#gf button').forEach(x => x.classList.toggle('on', x === b)); drawGallery();
+  };
+
+  function openLightbox(id) {
+    const x = G.find(g => g._id === id); if (!x) return;
+    const media = x.type === 'video'
+      ? `<video src="${esc(mediaUrl(x.url))}" controls autoplay playsinline></video>`
+      : `<img src="${esc(mediaUrl(x.url))}" alt="${esc(x.caption || '')}">`;
+    $('#lbc').innerHTML = `${media}<div class="lbt"><b>${esc(x.name)}</b>${x.caption ? `<p>${esc(x.caption)}</p>` : ''}</div>`;
+    $('#lbd').showModal();
+  }
+  $('#cg').onclick = e => { const c = e.target.closest('.gi'); if (c) openLightbox(c.dataset.id); };
+  $('#cg').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.gi'); if (c) { e.preventDefault(); openLightbox(c.dataset.id); } } };
+  // Stop a playing video when the pop-up closes, and close on a click outside it
+  $('#lbd').addEventListener('close', () => { $('#lbc').innerHTML = ''; });
+  $('#lbd').addEventListener('click', e => { if (e.target === $('#lbd')) $('#lbd').close(); });
+
+  /* ---------- 3. UPLOAD FORM ---------- */
+  const uf = $('#uf'), ub = $('#ub'), msg = $('#umsg'), drop = $('#drop'), dropTxt = $('#dropTxt');
+  const DROP_DEFAULT = dropTxt.innerHTML;
+  let previewUrl = null;
+
+  function setFile(f) {
+    msg.textContent = '';
+    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+    if (!f) { dropTxt.innerHTML = DROP_DEFAULT; ub.disabled = true; return; }
+    if (f.size > MAX_MB * 1024 * 1024) { msg.textContent = `That file is too big. Please choose one under ${MAX_MB} MB.`; uf.value = ''; dropTxt.innerHTML = DROP_DEFAULT; ub.disabled = true; return; }
+    previewUrl = URL.createObjectURL(f);
+    dropTxt.innerHTML = f.type.startsWith('video/')
+      ? `<video class="pv" src="${previewUrl}#t=0.1" muted playsinline></video><small>${esc(f.name)}</small>`
+      : `<img class="pv" src="${previewUrl}" alt=""><small>${esc(f.name)}</small>`;
+    ub.disabled = false;
+  }
+  uf.onchange = () => setFile(uf.files[0]);
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => { if (e.dataTransfer.files[0]) { uf.files = e.dataTransfer.files; setFile(uf.files[0]); } });
+
+  $('#share').onsubmit = async e => {
+    e.preventDefault();
+    const f = uf.files[0]; if (!f) return;
+    ub.disabled = true; msg.textContent = 'Uploading… please wait';
+    const fd = new FormData();
+    fd.append('name', $('#un').value); fd.append('caption', $('#uc').value); fd.append('website', $('#uh').value); fd.append('file', f);
+    try {
+      const r = await fetch(API + '/api/gallery', { method: 'POST', body: fd });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'fail');
+      msg.textContent = 'Thank you! Your upload will appear here once we have checked it.';
+      e.target.reset(); setFile(null);
+    } catch (err) {
+      msg.textContent = (err.message && err.message !== 'fail' && err.message !== 'Failed to fetch') ? err.message : 'Could not upload. Please try again.';
+      ub.disabled = !uf.files[0];
+    }
+  };
+
+  loadGallery();
+})();
